@@ -6,7 +6,8 @@
   python run.py --check                                      only show what is in the folder
 
 Writes <id>.mp4 and videos.json (same format as stickman/videos.json) for scripts/stickman-post.js.
-Needs ffmpeg, GROQ_API_KEY or GEMINI_API_KEY, and for Drive: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (allowed to read Drive), DRIVE_FOLDER.
+Needs ffmpeg, GROQ_API_KEY or GEMINI_API_KEY, and for Drive: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, DRIVE_FOLDER.
+DRIVE_REFRESH_TOKEN is a second sign-in, made with the same client, that may read Drive (a channel with its own brand account cannot); without it YT_REFRESH_TOKEN reads Drive.
 LOOK=2d gives the flat drawings; the normal look is 3D (three/, needs node and Chromium), and 2D is used by itself when 3D fails.
 PUBLISH_AT (ISO times, comma separated, the same as for stickman-post.js) decides the background tune: the first video goes public at the first time.
 Ends with an error, after making what it can, when a script has a problem or there are not enough scripts: GitHub then sends the owner an email."""
@@ -52,9 +53,10 @@ def main():
     a = a.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); problems = []
     if a.file: todo = [source.parse(x, Path(a.file).stem, 'file') for x in source.split_scripts(Path(a.file).read_text())]
     else:
-        env = [os.environ.get(k, '').strip(' \t\r\n"\',') for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN')]
-        token = source.sign_in(*env); done = source.posted_tags(token)
-        try: scripts, problems = source.from_drive(os.environ['DRIVE_FOLDER'], token)
+        env = [os.environ.get(k, '').strip(' \t\r\n"\',') for k in ('YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN', 'DRIVE_REFRESH_TOKEN')]
+        token = source.sign_in(*env[:3]); done = source.posted_tags(token)
+        drive = source.sign_in(*env[:2], env[3], 'STICKMAN_DRIVE_REFRESH_TOKEN') if env[3] else token
+        try: scripts, problems = source.from_drive(os.environ['DRIVE_FOLDER'], drive)
         except RuntimeError as e: raise SystemExit(f'::error::The Drive folder cannot be read ({e}). The sign-in must also allow Google Drive: see README.md.')
         todo = [s for s in scripts if 'sf-' + s['id'] not in done]
         print(f'Drive folder: {len(scripts)} scripts, {len(todo)} not posted yet')

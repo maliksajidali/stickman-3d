@@ -8,7 +8,8 @@ Makes smooth 3D stickman Shorts (1080x1920, 30 fps) from a written script, free 
 - `scripts/stickman-thumb.js`, `stickman-post.js`: thumbnail, and the upload to YouTube.
 
 ## Set up
-Secrets: `STICKMAN_YT_CLIENT_ID`, `STICKMAN_YT_CLIENT_SECRET`, `STICKMAN_YT_REFRESH_TOKEN` (allowed: `youtube.upload`, `youtube.readonly`, `drive.readonly`) and `GROQ_API_KEY`.
+Secrets: `STICKMAN_YT_CLIENT_ID`, `STICKMAN_YT_CLIENT_SECRET`, `STICKMAN_YT_REFRESH_TOKEN` (sign in as the channel; allowed: `youtube.upload`, `youtube.readonly`), `STICKMAN_DRIVE_REFRESH_TOKEN` (same client, but sign in as the Google account that owns the script folder; allowed: only `drive.readonly`) and `GROQ_API_KEY`.
+Without `STICKMAN_DRIVE_REFRESH_TOKEN` the YouTube token is used for Drive too.
 Variables: `DRIVE_FOLDER` (id of the Google Drive folder with one Google Doc per script), `DAILY_ON` = `1` to switch the daily run on.
 Then Actions > **Stickman YouTube** > Run workflow: `check` only looks, `sample` makes a test video without posting (needs only `GROQ_API_KEY`).
 

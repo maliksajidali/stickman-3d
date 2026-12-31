@@ -63,12 +63,12 @@ def google(url, token):
         raise RuntimeError(f'Google {e.code}: ' + (json.loads(e.read() or b'{}').get('error') or {}).get('message', 'request failed')[:300]) from None
 
 
-def sign_in(client_id, client_secret, refresh):
+def sign_in(client_id, client_secret, refresh, secret='STICKMAN_YT_REFRESH_TOKEN'):
     body = urllib.parse.urlencode(dict(client_id=client_id, client_secret=client_secret, refresh_token=refresh, grant_type='refresh_token')).encode()
     try:
         with urllib.request.urlopen('https://oauth2.googleapis.com/token', body, timeout=60) as r: return json.load(r)['access_token']
     except urllib.error.HTTPError as e:
-        raise RuntimeError('Google sign-in failed: ' + json.loads(e.read() or b'{}').get('error', str(e.code)) + '. Make a new STICKMAN_YT_REFRESH_TOKEN.') from None
+        raise RuntimeError('Google sign-in failed: ' + json.loads(e.read() or b'{}').get('error', str(e.code)) + f'. Make a new {secret}.') from None
 
 
 def posted_tags(token):

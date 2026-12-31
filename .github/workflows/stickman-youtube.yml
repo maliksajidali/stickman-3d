@@ -38,6 +38,7 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.STICKMAN_YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.STICKMAN_YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.STICKMAN_YT_REFRESH_TOKEN }}
+      DRIVE_REFRESH_TOKEN: ${{ secrets.STICKMAN_DRIVE_REFRESH_TOKEN }}   # the account that owns the script folder; empty = the YouTube sign-in reads Drive too
     steps:
       - uses: actions/checkout@v4
         with:
