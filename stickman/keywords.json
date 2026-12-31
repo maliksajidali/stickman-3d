@@ -1,0 +1,288 @@
+{
+  "source": "Tags: phrases YouTube suggests to people searching from Pakistan, plus frequent Google searches (both 28 December 2026). searchesPerMonth: Google searches a month in Pakistan (OpenSEO), not YouTube numbers.",
+  "use": "Pick the one or two topics whose \"match\" words are in the script, take their \"tags\" and add \"always\". Only use words that fit the video: YouTube removes videos with misleading tags. Keep all tags together under 450 characters.",
+  "always": [
+    "stickman",
+    "stickman animation",
+    "stickman motivation",
+    "stickman urdu",
+    "stickman advisor"
+  ],
+  "topics": {
+    "psychology": {
+      "match": [
+        "dimagh",
+        "brain",
+        "nafsiyat",
+        "psychology",
+        "soch",
+        "yaad"
+      ],
+      "tags": [
+        "human psychology in urdu",
+        "psychology facts about human behavior",
+        "brain facts in urdu",
+        "psychology",
+        "human psychology",
+        "psychology facts",
+        "psychology in urdu",
+        "interesting facts"
+      ]
+    },
+    "money": {
+      "match": [
+        "paisa",
+        "paise",
+        "assets",
+        "ameer",
+        "bachat",
+        "investment",
+        "sarmaya"
+      ],
+      "tags": [
+        "assets kaise banaye",
+        "financial freedom in urdu",
+        "ameer kaise bane",
+        "investment",
+        "assets",
+        "how to become rich",
+        "passive income",
+        "financial freedom"
+      ]
+    },
+    "online-earning": {
+      "match": [
+        "online",
+        "freelancing",
+        "earning",
+        "kamana"
+      ],
+      "tags": [
+        "online earning karne ka tarika",
+        "freelancing kya hai",
+        "freelancing in pakistan",
+        "freelancing",
+        "online earning in pakistan",
+        "how to earn money online",
+        "online earning without investment",
+        "paise kaise kamaye"
+      ]
+    },
+    "business": {
+      "match": [
+        "business",
+        "karobar",
+        "startup",
+        "dukan"
+      ],
+      "tags": [
+        "new business ideas in pakistan",
+        "business ideas for students",
+        "business ideas at home",
+        "business ideas",
+        "business ideas in pakistan",
+        "small business ideas",
+        "new business ideas",
+        "startup ideas"
+      ]
+    },
+    "marketing": {
+      "match": [
+        "marketing",
+        "brand",
+        "branding",
+        "bechna",
+        "sales",
+        "customer"
+      ],
+      "tags": [
+        "marketing in urdu",
+        "marketing tips in urdu",
+        "branding strategy",
+        "digital marketing",
+        "marketing",
+        "brand",
+        "branding",
+        "marketing strategy"
+      ]
+    },
+    "story": {
+      "match": [
+        "kahani",
+        "story",
+        "storytelling",
+        "qissa"
+      ],
+      "tags": [
+        "kahani suno",
+        "storytelling skills",
+        "storytelling in urdu",
+        "kahani",
+        "story in urdu",
+        "moral stories in urdu",
+        "storytelling"
+      ]
+    },
+    "confidence": {
+      "match": [
+        "confidence",
+        "aitmaad",
+        "ilm",
+        "darr"
+      ],
+      "tags": [
+        "confidence kaise badhaye",
+        "self confidence kaise badhaye",
+        "confidence motivation",
+        "confidence",
+        "knowledge",
+        "self confidence",
+        "personality development",
+        "how to build confidence"
+      ]
+    },
+    "peace": {
+      "match": [
+        "sukoon",
+        "stress",
+        "overthinking",
+        "larai",
+        "gussa"
+      ],
+      "tags": [
+        "overthinking se kaise bache",
+        "deep life lessons in urdu",
+        "stress",
+        "overthinking",
+        "peace of mind",
+        "mindset",
+        "life lessons"
+      ]
+    },
+    "success": {
+      "match": [
+        "kamyabi",
+        "kamyab",
+        "success",
+        "mehnat",
+        "discipline",
+        "goal",
+        "qurbani"
+      ],
+      "tags": [
+        "success motivation in urdu",
+        "discipline motivation in urdu",
+        "kamyabi ka raaz",
+        "discipline",
+        "kamyabi",
+        "mindset",
+        "never give up",
+        "self discipline",
+        "goal setting"
+      ]
+    },
+    "habits": {
+      "match": [
+        "aadat",
+        "aadatein",
+        "routine",
+        "waqt",
+        "professional"
+      ],
+      "tags": [
+        "kamyab log",
+        "kamyab logon ki aadat",
+        "skills",
+        "communication skills",
+        "daily routine",
+        "time management",
+        "good habits"
+      ]
+    },
+    "life": {
+      "match": [
+        "zindagi",
+        "life",
+        "sabaq",
+        "lessons",
+        "rishte"
+      ],
+      "tags": [
+        "deep life lessons in urdu",
+        "life lessons in urdu",
+        "motivational video in urdu",
+        "life lessons",
+        "motivation in urdu",
+        "skills",
+        "discipline",
+        "self improvement"
+      ]
+    }
+  },
+  "searchesPerMonth": {
+    "freelancing": 60500,
+    "psychology": 33100,
+    "investment": 33100,
+    "digital marketing": 27100,
+    "kahani": 14800,
+    "online earning in pakistan": 14800,
+    "urdu quotes": 14800,
+    "logo design": 14800,
+    "brand": 14800,
+    "story in urdu": 9900,
+    "marketing": 9900,
+    "confidence": 8100,
+    "discipline": 8100,
+    "skills": 8100,
+    "knowledge": 6600,
+    "assets meaning in urdu": 5400,
+    "assets": 4400,
+    "how to earn money online": 4400,
+    "stickman": 4400,
+    "stress": 4400,
+    "business ideas": 3600,
+    "business ideas in pakistan": 2900,
+    "deep quotes in urdu": 2900,
+    "motivational quotes in urdu": 2400,
+    "communication skills": 2400,
+    "branding": 2400,
+    "online earning without investment": 2400,
+    "overthinking": 1900,
+    "moral stories in urdu": 1600,
+    "small business ideas in pakistan": 1600,
+    "daily routine": 1300,
+    "time management": 1300,
+    "storytelling": 1300,
+    "how to make money": 1300,
+    "investment in pakistan": 1300,
+    "mindset": 1000,
+    "never give up": 1000,
+    "marketing strategy": 1000,
+    "online business ideas": 1000,
+    "small business ideas": 1000,
+    "human psychology": 880,
+    "passive income": 880,
+    "good habits": 880,
+    "interesting facts": 720,
+    "motivation in urdu": 590,
+    "psychology facts": 590,
+    "personality development": 590,
+    "self confidence": 590,
+    "how to become rich": 590,
+    "life lessons": 480,
+    "psychology in urdu": 480,
+    "new business ideas": 390,
+    "peace of mind": 390,
+    "personal branding": 390,
+    "how to build confidence": 390,
+    "paise kaise kamaye": 390,
+    "self improvement": 320,
+    "kamyabi": 320,
+    "financial freedom": 260,
+    "self discipline": 260,
+    "startup ideas": 260,
+    "morning routine": 260,
+    "stickman animation": 260,
+    "goal setting": 210
+  }
+}

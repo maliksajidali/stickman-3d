@@ -1,0 +1,32 @@
+# Checks the 3D tools with a 5 second clip. It needs no secrets and never posts anything.
+name: Test
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the drawing tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-cairo python3-numpy
+          cd stickman/maker/three && npm ci --no-audit --no-fund && npx playwright-core install --only-shell chromium
+      - name: Every scene and picture exists in 3D
+        run: python3 stickman/maker/test3d.py
+      - name: Film a short clip
+        run: python3 stickman/maker/demo.py demo.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo
+          path: demo.mp4
+          retention-days: 3

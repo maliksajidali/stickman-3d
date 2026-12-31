@@ -1,0 +1,8 @@
+.env
+node_modules/
+npm-debug.log*
+server.log
+.env.backup
+certs/
+stickman/out/
+__pycache__/

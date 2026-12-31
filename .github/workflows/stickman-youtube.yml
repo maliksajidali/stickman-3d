@@ -1,0 +1,106 @@
+# Two new 3D stickman Shorts every day for the @StickmanAdvisor YouTube channel, without anybody at the keyboard.
+# The next scripts from a private Google Drive folder are made into videos (stickman/maker) and uploaded; YouTube makes
+# them public at 7 PM and at 4 AM (Pakistan time). A time that already has a video on the channel is left alone.
+# The run turns red (GitHub sends an email) when there are not enough scripts or a script has a problem.
+# It is off until the repository variable DAILY_ON is 1.
+# "Run workflow": check = only look, sample = make a test video without posting.
+name: Stickman YouTube
+on:
+  schedule:
+    # GitHub sometimes skips a run, so there are two (7:17 AM and 1:23 PM in Pakistan) and each fills today and
+    # tomorrow. A run that finds every time filled ends within a minute.
+    - cron: '17 2 * * *'
+    - cron: '23 8 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check = only look, sample = make a test video, no posting'
+        type: choice
+        options: [check, sample]
+        default: check
+concurrency:
+  group: stickman-youtube
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  post:
+    if: github.event_name != 'schedule' || vars.DAILY_ON == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      DAILY: ${{ github.event_name == 'schedule' && '1' || '' }}
+      MODE: ${{ github.event_name == 'schedule' && 'post' || inputs.mode }}
+      SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '' }}
+      SLOTS: ${{ github.event_name == 'schedule' && '14:00,23:00' || '' }}   # UTC = 7 PM and 4 AM in Pakistan
+      DAYS: 2
+      DRIVE_FOLDER: ${{ vars.DRIVE_FOLDER }}   # the folder with the scripts
+      YT_CLIENT_ID: ${{ secrets.STICKMAN_YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.STICKMAN_YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.STICKMAN_YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Which times still need a video
+        id: ready
+        if: env.MODE != 'sample'
+        env:
+          VIDEO: all
+        run: node scripts/stickman-post.js
+      - name: How many are still needed today
+        id: need
+        if: env.DAILY != '' || env.MODE == 'sample'
+        env:
+          FREE: ${{ steps.ready.outputs.free }}   # the times that still have no video
+        run: |
+          if [ "$MODE" = sample ]; then n=1; else n=$(echo "$FREE" | tr ',' '\n' | grep -c . || true); fi
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+      - name: Install the voice and drawing tools
+        if: env.MODE == 'check' || steps.need.outputs.count > 0
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-cairo python3-numpy
+          pip3 install --quiet --break-system-packages edge-tts==7.4.3
+          # the 3D tools; without them the flat look is used
+          (cd stickman/maker/three && npm ci --no-audit --no-fund && npx playwright-core install --only-shell chromium) || echo "::warning::The 3D tools could not be installed"
+      - name: Look into the Drive folder
+        if: env.MODE == 'check'
+        run: python3 stickman/maker/run.py --check
+      - name: Make videos from the scripts
+        if: steps.need.outputs.count > 0
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          PUBLISH_AT: ${{ steps.ready.outputs.free }}   # morning and evening videos have their own tune
+          LOOK: ${{ vars.STICKMAN_LOOK || '3d' }}   # 2d = the old flat drawings (repository variable STICKMAN_LOOK)
+          MINUTES_3D: 75   # a video that would take longer gets the flat look
+          WIDTH: 1080
+        run: |
+          python3 stickman/maker/run.py --count ${{ steps.need.outputs.count }} --out stickman/out ${{ env.MODE == 'sample' && '--file stickman/maker/samples/sample.txt' || '' }}
+          if ls stickman/out/g-*.mp4 >/dev/null 2>&1; then LIST=stickman/out/videos.json THUMBS=stickman/out/thumbs node scripts/stickman-thumb.js all || echo "::warning::No own thumbnail today"; fi
+          if [ "$MODE" = sample ]; then cat stickman/out/*.plan.json; fi
+      - name: Post them
+        if: env.DAILY != '' && steps.need.outputs.count > 0
+        env:
+          LIST: stickman/out/videos.json
+          DIR: stickman/out
+          THUMBS: stickman/out/thumbs
+          VIDEO: all
+          PUBLISH_AT: ${{ steps.ready.outputs.free }}
+        run: node scripts/stickman-post.js
+      - name: Keep the test video
+        if: env.MODE == 'sample'
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-sample
+          path: stickman/out
+          retention-days: 3
+      - name: Say so when something is missing
+        if: env.DAILY != '' && steps.need.outputs.count > 0
+        run: if [ -s stickman/out/problems.txt ]; then cat stickman/out/problems.txt; exit 1; fi
