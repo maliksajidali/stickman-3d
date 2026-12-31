@@ -14,4 +14,6 @@ Then Actions > **Stickman YouTube** > Run workflow: `check` only looks, `sample`
 
 The **Test** workflow films a 5 second clip without any key.
 
+GitHub switches scheduled runs off in a public repository after 60 days without a commit. If that happens: Actions > Stickman YouTube > Enable workflow.
+
 Font: Baloo 2 (OFL). Scene ideas in 2D: stickman-video-director (MIT). Licences are next to the files.
