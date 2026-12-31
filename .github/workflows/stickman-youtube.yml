@@ -2,7 +2,7 @@
 # The next scripts from a private Google Drive folder are made into videos (stickman/maker) and uploaded; YouTube makes
 # them public at 7 PM and at 4 AM (Pakistan time). A time that already has a video on the channel is left alone.
 # The run turns red (GitHub sends an email) when there are not enough scripts or a script has a problem.
-# It is off until the repository variable DAILY_ON is 1.
+# It is off until the repository variable DAILY_ON is 1. Only one repository may post to the channel at a time.
 # "Run workflow": check = only look, sample = make a test video without posting.
 name: Stickman YouTube
 on:
